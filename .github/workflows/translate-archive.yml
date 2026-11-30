@@ -20,6 +20,8 @@ jobs:
           python-version: '3.11'
       - name: Install archive and translation dependencies
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-chi-tra tesseract-ocr-chi-sim
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install beautifulsoup4 requests 'transformers==4.48.3' sentencepiece 'ctranslate2==4.6.0'
       - name: Build and validate Thai article pages
