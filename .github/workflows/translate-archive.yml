@@ -1,0 +1,36 @@
+name: Translate Dejiao archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/translate_archive.py']
+permissions:
+  contents: write
+concurrency:
+  group: translate-dejiao-archive
+  cancel-in-progress: false
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install archive and translation dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install beautifulsoup4 requests 'transformers==4.48.3' sentencepiece 'ctranslate2==4.6.0'
+      - name: Build and validate Thai article pages
+        run: python tools/translate_archive.py
+      - name: Save translated articles and category links
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish Thai translations from the Dejiao archive'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
