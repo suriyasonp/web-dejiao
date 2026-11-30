@@ -12,6 +12,10 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [about, voices, masters, history, canon, virtues, precepts, practice, rites, festivals, luan, organization, education, assembly]
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +29,30 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install beautifulsoup4 requests 'transformers==4.48.3' sentencepiece 'ctranslate2==4.6.0'
       - name: Build and validate Thai article pages
-        run: python tools/translate_archive.py
+        env:
+          CATEGORY: ${{ matrix.category }}
+        run: |
+          python tools/translate_archive.py "$CATEGORY"
+          mkdir -p "$RUNNER_TEMP/articles"
+          cp "$CATEGORY.html" "$RUNNER_TEMP/articles/"
+          python -c 'import os, pathlib, re, shutil; src=pathlib.Path(os.environ["CATEGORY"]+".html"); [shutil.copy(f, pathlib.Path(os.environ["RUNNER_TEMP"])/"articles") for f in set(re.findall(r"href=\"(article-[0-9]+\.html)\"", src.read_text()))]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ matrix.category }}
+          path: ${{ runner.temp }}/articles/
+          retention-days: 3
+  publish:
+    needs: translate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pages-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/translated-pages
+      - name: Assemble the validated archive
+        run: cp "$RUNNER_TEMP"/translated-pages/*.html .
       - name: Save translated articles and category links
         run: |
           git config user.name 'github-actions[bot]'
