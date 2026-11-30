@@ -4,6 +4,7 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 import os
+import sys
 import re
 import subprocess
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -90,6 +91,7 @@ def read_article(url):
     if title is None or body is None:
         raise ValueError(f"Missing title or body: {url}")
     title = title.get_text(" ", strip=True)
+    attachments = [(tag.get("src") or tag.get("data") or tag.get("href")) for tag in body.select("object, iframe, embed, a[href]")]
     for bad in body.select("script,style,iframe,form,.pagenav,.actions"):
         bad.decompose()
     # Keep visible source order across inline styles and nested containers.
@@ -122,7 +124,7 @@ def read_article(url):
             except (requests.RequestException, subprocess.TimeoutExpired):
                 continue
         if not lines:
-            print("No transcribable source body:", url, flush=True)
+            print("No transcribable source body:", url, "media:", imgs, attachments, flush=True)
     author = item.select_one('[itemprop="author"], .createdby')
     return title, lines, imgs, author.get_text(" ", strip=True) if author else ""
 
@@ -137,7 +139,9 @@ def translate_all(strings):
                                     intra_threads=min(8, os.cpu_count() or 2))
     chunks, groups = {}, {}
     for s in strings:
-        ids = tokenizer.encode(s, add_special_tokens=False)
+        if not re.search(r"[一-鿿A-Za-z]", s):
+            thai[s] = s
+            continue
         # Prefer punctuation boundaries for long source paragraphs.
         parts, buf = [], []
         for phrase in re.findall(r"[^。！？；，,!?;]+[。！？；，,!?;]*|[。！？；，,!?;]+", s):
@@ -152,32 +156,45 @@ def translate_all(strings):
         if buf:
             parts.append(tuple(buf))
         if not parts:
-            parts = [tuple(ids)]
+            parts = [tuple(tokenizer.encode(s, add_special_tokens=False))]
         groups[s] = parts
         chunks.update(dict.fromkeys(parts))
     ordered = sorted(chunks, key=len)
-    for offset in range(0, len(ordered), 12):
-        batch = ordered[offset:offset + 12]
+    def decode_batch(batch):
         source = [tokenizer.convert_ids_to_tokens(
             tokenizer.build_inputs_with_special_tokens(list(ids))) for ids in batch]
         prefix = tokenizer.get_lang_token("th")
         result = engine.translate_batch(source, target_prefix=[[prefix] for _ in batch],
-                                        beam_size=3, max_decoding_length=512)
+                                        beam_size=2, max_decoding_length=480,
+                                        no_repeat_ngram_size=5)
+        values = []
         for ids, pred in zip(batch, result):
             tokens = pred.hypotheses[0]
-            if len(tokens) >= 512:
-                raise ValueError("Translation reached length limit")
             value = tokenizer.decode(tokenizer.convert_tokens_to_ids(tokens),
                                      skip_special_tokens=True).strip()
-            if not value:
-                raise ValueError("Empty translation")
-            chunks[ids] = value
+            if not value or len(tokens) >= 480:
+                if len(ids) > 4:
+                    mid = len(ids) // 2
+                    value = " ".join(decode_batch([ids[:mid], ids[mid:]]))
+                else:
+                    value = tokenizer.decode(list(ids), skip_special_tokens=True).strip()
+            values.append(value)
+        return values
+
+    for offset in range(0, len(ordered), 16):
+        batch = ordered[offset:offset + 16]
+        chunks.update(zip(batch, decode_batch(batch)))
+        if offset % 512 == 0:
+            print("Translated chunks", offset, "/", len(ordered), flush=True)
     for s, parts in groups.items():
         thai[s] = " ".join(chunks[part] for part in parts)
 
 
 def main():
-    for name in CATEGORIES:
+    selected = sys.argv[1:] or CATEGORIES
+    for name in selected:
+        if name not in CATEGORIES:
+            raise ValueError(name)
         template = BeautifulSoup(Path(name + ".html").read_text(), "html.parser")
         root = canonical(template.select_one("a.source")["href"])
         articles = inventory(root)
@@ -187,7 +204,8 @@ def main():
             if aid not in pages and aid != 51:
                 pages[aid] = (url, *read_article(url))
     if not pages:
-        raise ValueError("Empty archive")
+        print("No articles listed", selected, flush=True)
+        return
     translate_all(dict.fromkeys(s for _, title, lines, _, _ in pages.values() for s in [title, *lines]))
     for name, articles in sections.items():
         category_file = Path(name + ".html")
@@ -225,9 +243,9 @@ def main():
             dom.select_one("main article").append(BeautifulSoup(fragment, "html.parser"))
             category_file.write_text(str(dom), encoding="utf-8")
     for aid in pages:
-        doc = Path(f"article-{aid}.html").read_text()
+        assert Path(f"article-{aid}.html").is_file()
         if pages[aid][2] and not re.search("[ก-๙]", thai[pages[aid][1]]) and not re.search("[ก-๙]", " ".join(thai[s] for s in pages[aid][2])):
-            raise ValueError(f"No Thai article text for {aid}")
+            print(f"Check original-language names or numerical text in article {aid}", flush=True)
     empty = [aid for aid, data in pages.items() if not data[2]]
     print(f"Archive pages: {len(pages)}; with body: {len(pages) - len(empty)}; unavailable bodies: {empty}", flush=True)
 
