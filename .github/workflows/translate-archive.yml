@@ -1,9 +1,6 @@
 name: Translate Dejiao archive
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/translate_archive.py']
 permissions:
   contents: write
 concurrency:
@@ -15,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        category: [about, voices, masters, history, canon, virtues, precepts, practice, rites, festivals, luan, organization, education, assembly]
+        category: [about, voices, masters, history, canon, virtues, precepts, practice, rites, festivals, luan, organization, education]
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +54,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- '*.html'
+          python -m pip install beautifulsoup4
+          python tools/remove_empty_pages.py
+          git add -A -- '*.html'
           if ! git diff --cached --quiet; then
             git commit -m 'Publish Thai translations from the Dejiao archive'
             git pull --rebase origin main
