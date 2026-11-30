@@ -106,7 +106,23 @@ def read_article(url):
         if urlsplit(src).scheme in ("https", "http"):
             imgs.append(src)
     if not lines:
-        raise ValueError(f"Article requires image transcription or attachment review: {url}")
+        for src in imgs:
+            host = urlsplit(src).hostname or ""
+            if host not in ("dedjaonism.org", "www.dedjaonism.org") and not host.endswith(".googleusercontent.com"):
+                continue
+            try:
+                response = session.get(src, timeout=20, allow_redirects=False)
+                if response.status_code != 200 or not response.headers.get("Content-Type", "").startswith("image/"):
+                    continue
+                result = subprocess.run(["tesseract", "stdin", "stdout", "-l", "chi_tra+chi_sim"],
+                                        input=response.content, capture_output=True, timeout=90)
+                recognized = result.stdout.decode().strip()
+                if result.returncode == 0 and re.search("[一-鿿]", recognized):
+                    lines.extend(filter(None, recognized.splitlines()))
+            except (requests.RequestException, subprocess.TimeoutExpired):
+                continue
+        if not lines:
+            print("No transcribable source body:", url, flush=True)
     author = item.select_one('[itemprop="author"], .createdby')
     return title, lines, imgs, author.get_text(" ", strip=True) if author else ""
 
@@ -192,6 +208,8 @@ def main():
             article_html = (f'<p><a href="{name}.html">กลับไปสารบัญหมวด</a></p>'
                             f'<h1 id="article-title">{heading}</h1><p lang="zh">{escape(title)}</p>'
                             '<p>ฉบับแปลอัตโนมัติจากภาษาจีน</p>')
+            if not lines:
+                article_html += '<p>หน้าต้นฉบับที่เข้าถึงได้ไม่มีเนื้อหาที่ถอดความได้ กรุณาดูแหล่งต้นทางด้านล่าง</p>'
             article_html += "".join("<p>" + escape(s and thai[s]) + "</p>" for s in lines)
             article_html += "".join(f'<p><a href="{escape(src, quote=True)}">ภาพประกอบต้นฉบับ {i}</a></p>'
                                     for i, src in enumerate(imgs, 1))
@@ -208,9 +226,10 @@ def main():
             category_file.write_text(str(dom), encoding="utf-8")
     for aid in pages:
         doc = Path(f"article-{aid}.html").read_text()
-        if not re.search("[ก-๙]", thai[pages[aid][1]]) and not re.search("[ก-๙]", " ".join(thai[s] for s in pages[aid][2])):
+        if pages[aid][2] and not re.search("[ก-๙]", thai[pages[aid][1]]) and not re.search("[ก-๙]", " ".join(thai[s] for s in pages[aid][2])):
             raise ValueError(f"No Thai article text for {aid}")
-    print(f"Validated {len(pages)} generated Thai articles", flush=True)
+    empty = [aid for aid, data in pages.items() if not data[2]]
+    print(f"Archive pages: {len(pages)}; with body: {len(pages) - len(empty)}; unavailable bodies: {empty}", flush=True)
 
 
 if __name__ == "__main__":
