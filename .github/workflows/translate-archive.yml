@@ -1,5 +1,8 @@
 name: Translate Dejiao archive
 on:
+  push:
+    paths:
+      - tools/translate_archive.py
   workflow_dispatch:
 permissions:
   contents: write

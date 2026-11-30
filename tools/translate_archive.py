@@ -62,7 +62,10 @@ def inventory(root):
             continue
         seen.add(url)
         dom = fetch(url)
-        listing = dom.select_one(".category-list, .com-content-category, .blog")
+        listing = dom.select_one(".category-list, .content-category, .com-content-category, .blog")
+        if listing is None:
+            alternate = url.replace("://www.dedjaonism.org", "://dedjaonism.org")
+            listing = fetch(alternate).select_one(".category-list, .content-category, .com-content-category, .blog")
         if listing is None:
             raise ValueError(f"Unrecognized category layout: {url}")
         for selector in ("td.list-title a", "td a[href]", ".items-row h2 a", ".items-leading h2 a"):
