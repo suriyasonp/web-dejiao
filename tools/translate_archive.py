@@ -18,7 +18,7 @@ from urllib3.util.retry import Retry
 
 SITE = "https://www.dedjaonism.org"
 CATEGORIES = ("about voices masters history canon virtues precepts practice rites "
-              "festivals luan organization education assembly").split()
+              "festivals luan organization education").split()
 MODEL = "facebook/m2m100_418M"
 session = requests.Session()
 session.headers.update({"User-Agent": "Dejiao-Thai-Archive/1.0"})
@@ -216,6 +216,8 @@ def main():
                 entries.append('<li><a href="organization.html#incense-tripod">การวางกระถางธูปสามขา</a></li>')
                 continue
             url, title, lines, imgs, author = pages[aid]
+            if not lines:
+                continue
             filename = f"article-{aid}.html"
             heading = escape(thai[title])
             entries.append(f'<li><a href="{filename}">{heading}</a></li>')
@@ -226,8 +228,6 @@ def main():
             article_html = (f'<p><a href="{name}.html">กลับไปสารบัญหมวด</a></p>'
                             f'<h1 id="article-title">{heading}</h1><p lang="zh">{escape(title)}</p>'
                             '<p>ฉบับแปลอัตโนมัติจากภาษาจีน</p>')
-            if not lines:
-                article_html += '<p>หน้าต้นฉบับที่เข้าถึงได้ไม่มีเนื้อหาที่ถอดความได้ กรุณาดูแหล่งต้นทางด้านล่าง</p>'
             article_html += "".join("<p>" + escape(s and thai[s]) + "</p>" for s in lines)
             article_html += "".join(f'<p><a href="{escape(src, quote=True)}">ภาพประกอบต้นฉบับ {i}</a></p>'
                                     for i, src in enumerate(imgs, 1))
@@ -243,6 +243,8 @@ def main():
             dom.select_one("main article").append(BeautifulSoup(fragment, "html.parser"))
             category_file.write_text(str(dom), encoding="utf-8")
     for aid in pages:
+        if not pages[aid][2]:
+            continue
         assert Path(f"article-{aid}.html").is_file()
         if pages[aid][2] and not re.search("[ก-๙]", thai[pages[aid][1]]) and not re.search("[ก-๙]", " ".join(thai[s] for s in pages[aid][2])):
             print(f"Check original-language names or numerical text in article {aid}", flush=True)
