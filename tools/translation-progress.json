@@ -27,10 +27,12 @@
     156,
     24,
     23,
-    8
+    8,
+    7,
+    6
   ],
-  "current_branch": "about",
-  "next_source_id": 7,
+  "current_branch": "voices",
+  "next_source_id": 496,
   "source_duplicates": {
     "24": 156,
     "161": 162
