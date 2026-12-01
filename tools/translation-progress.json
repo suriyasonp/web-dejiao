@@ -18,8 +18,12 @@
     165,
     164,
     163,
-    162
+    162,
+    161
   ],
   "current_branch": "about",
-  "next_source_id": 161
+  "next_source_id": 160,
+  "source_duplicates": {
+    "161": 162
+  }
 }
