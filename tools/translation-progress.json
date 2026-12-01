@@ -90,7 +90,7 @@
     528
   ],
   "current_branch": "history",
-  "next_source_id": 527,
+  "next_source_id": 526,
   "source_duplicates": {
     "24": 156,
     "161": 162
@@ -150,12 +150,14 @@
     "493": "https://lh4.googleusercontent.com/vMTJi7W4HOo1jySkyLiOq3-5Sugdzm6A2ZeyDaiegdHfG1zRftgLszM-lMzXFmhuLt3VC50YZ1FrmXz_lJ9ZeoKZAfWSJen6QCcugT5P2RXdUgEn3srMGo6KypuTKYYZ8GPQLCRjvGDMPOpe",
     "494": "https://lh4.googleusercontent.com/RVNFvoLq2HCwjRiMHN725yKrMOXB-NrdIEwdOo2RAGFubz4bWlH5VI_piGTADzRH6VvYHC_xaZxRhqTt2T_6EOq5eJhK7OBEix16pDiIZgNFaXiFgISevdOavurbcTts1XM8tKPDMLEhP40U",
     "496": "https://lh5.googleusercontent.com/0QC912QSnT4LraGx2xkEMGzkTl3os-hd4_8fFmJsVv3JDtf_bU984V0qiH2iUDBCdBJvilqSkWUoIiGIfygdAxnm0Si-SJ_QX-cmhIPsNl-C795A9i4cncgvHosXmaZOaoXyGvrleDKycMou",
+    "527": "https://lh5.googleusercontent.com/Z-19h3F6mvy236jaZwLkJEnxmo_MtV0szybs06blJtwkQcfEzam-czTaZkr5-alPEfDSRbPGrjhj0RUtNBDMMvo9SNVN3Z1rah0SvFOPElF-Wfa1czJdDFn-5UX9euM3j0VmQ6FBKwCpC2yp",
     "528": "https://lh6.googleusercontent.com/F-AjSQQaE77fwsl-6n-zZXrWh6MOopSwS6IasS6LjITIm3avNHo8G4CIenYnyPzkF-onr1tNXcuhut5_ONhRbkbvymmJg8GaBYx4yy2j1PrjqAhNbMciW5flwZETXFb-waInLyl73Cko6N57",
     "529": "https://lh5.googleusercontent.com/tc-e_auN-ppUy1TVnuT43z-jawAEixuvDTvQY3NrkM9A7lvSYPtm9JGCegxqjjONvHREhIj7s2ldQo2mWIIGotZoIUqGSPvM8OanHDesnN036z1R1TAAHv8ROzCvALDaXmU2XfmsbAF48vYi"
   },
   "pending_source_fields": {
     "499": "Verify five email fields displayed by JavaScript on the original article.",
     "500": "Verify three email fields displayed by JavaScript on the original article.",
+    "527": "Verify the email field displayed by JavaScript on the original article.",
     "529": "Verify the email field displayed by JavaScript on the original article."
   }
 }
