@@ -77,10 +77,15 @@
     169,
     168,
     167,
-    166
+    166,
+    108,
+    26,
+    25,
+    15,
+    9
   ],
-  "current_branch": "masters",
-  "next_source_id": 108,
+  "current_branch": "history",
+  "next_source_id": 500,
   "source_duplicates": {
     "24": 156,
     "161": 162
