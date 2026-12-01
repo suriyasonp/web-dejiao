@@ -22,11 +22,15 @@
     161,
     160,
     159,
-    158
+    158,
+    157,
+    156,
+    24
   ],
   "current_branch": "about",
-  "next_source_id": 157,
+  "next_source_id": 23,
   "source_duplicates": {
+    "24": 156,
     "161": 162
   }
 }
