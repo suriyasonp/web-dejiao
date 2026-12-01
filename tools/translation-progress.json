@@ -90,10 +90,12 @@
     528,
     526,
     525,
-    524
+    524,
+    523,
+    522
   ],
   "current_branch": "history",
-  "next_source_id": 523,
+  "next_source_id": 521,
   "source_duplicates": {
     "24": 156,
     "161": 162
