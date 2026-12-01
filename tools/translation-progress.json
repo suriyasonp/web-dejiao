@@ -87,10 +87,11 @@
     29,
     27,
     10,
-    528
+    528,
+    526
   ],
   "current_branch": "history",
-  "next_source_id": 526,
+  "next_source_id": 525,
   "source_duplicates": {
     "24": 156,
     "161": 162
