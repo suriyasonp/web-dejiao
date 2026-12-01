@@ -96,7 +96,7 @@
     521
   ],
   "current_branch": "history",
-  "next_source_id": 520,
+  "next_source_id": 519,
   "source_duplicates": {
     "24": 156,
     "161": 162
@@ -163,6 +163,7 @@
   "pending_source_fields": {
     "499": "Verify five email fields displayed by JavaScript on the original article.",
     "500": "Verify three email fields displayed by JavaScript on the original article.",
+    "520": "Verify the email field displayed by JavaScript on the original article.",
     "527": "Verify the email field displayed by JavaScript on the original article.",
     "529": "Verify the email field displayed by JavaScript on the original article."
   }
