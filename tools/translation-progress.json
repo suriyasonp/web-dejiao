@@ -117,7 +117,7 @@
     183
   ],
   "current_branch": "history",
-  "next_source_id": 232,
+  "next_source_id": 182,
   "source_duplicates": {
     "24": 156,
     "161": 162
@@ -182,6 +182,7 @@
     "529": "https://lh5.googleusercontent.com/tc-e_auN-ppUy1TVnuT43z-jawAEixuvDTvQY3NrkM9A7lvSYPtm9JGCegxqjjONvHREhIj7s2ldQo2mWIIGotZoIUqGSPvM8OanHDesnN036z1R1TAAHv8ROzCvALDaXmU2XfmsbAF48vYi"
   },
   "pending_source_fields": {
+    "232": "Confirm uncertain transcription of the historical federation membership count and several names against a cleaner source edition.",
     "499": "Verify five email fields displayed by JavaScript on the original article.",
     "500": "Verify three email fields displayed by JavaScript on the original article.",
     "503": "Verify the email displayed by JavaScript on the source.",
