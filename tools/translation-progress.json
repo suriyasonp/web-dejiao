@@ -109,10 +109,12 @@
     504,
     502,
     501,
-    498
+    498,
+    234,
+    233
   ],
   "current_branch": "history",
-  "next_source_id": 234,
+  "next_source_id": 232,
   "source_duplicates": {
     "24": 156,
     "161": 162
