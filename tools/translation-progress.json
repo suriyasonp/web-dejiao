@@ -126,10 +126,11 @@
     175,
     190,
     235,
-    176
+    176,
+    181
   ],
   "current_branch": "history",
-  "next_source_id": 181,
+  "next_source_id": 232,
   "source_duplicates": {
     "24": 156,
     "161": 162
@@ -205,11 +206,5 @@
     "527": "Verify the email field displayed by JavaScript on the original article.",
     "529": "Verify the email field displayed by JavaScript on the original article."
   },
-  "in_progress_translation": {
-    "181": {
-      "path": "tools/translation-drafts/article-181.html",
-      "translated_source_lines": "14–61",
-      "resume_at": "65 — 关羽肉身成道登极神迹"
-    }
-  }
+  "in_progress_translation": {}
 }
