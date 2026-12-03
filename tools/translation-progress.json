@@ -127,10 +127,20 @@
     190,
     235,
     176,
-    181
+    181,
+    519,
+    232,
+    520,
+    527,
+    529,
+    499,
+    500,
+    503,
+    507,
+    510
   ],
   "current_branch": "history",
-  "next_source_id": 232,
+  "next_source_id": null,
   "source_duplicates": {
     "24": 156,
     "161": 162
@@ -194,17 +204,16 @@
     "528": "https://lh6.googleusercontent.com/F-AjSQQaE77fwsl-6n-zZXrWh6MOopSwS6IasS6LjITIm3avNHo8G4CIenYnyPzkF-onr1tNXcuhut5_ONhRbkbvymmJg8GaBYx4yy2j1PrjqAhNbMciW5flwZETXFb-waInLyl73Cko6N57",
     "529": "https://lh5.googleusercontent.com/tc-e_auN-ppUy1TVnuT43z-jawAEixuvDTvQY3NrkM9A7lvSYPtm9JGCegxqjjONvHREhIj7s2ldQo2mWIIGotZoIUqGSPvM8OanHDesnN036z1R1TAAHv8ROzCvALDaXmU2XfmsbAF48vYi"
   },
-  "pending_source_fields": {
-    "232": "Confirm uncertain transcription of the historical federation membership count and several names against a cleaner source edition.",
-    "499": "Verify five email fields displayed by JavaScript on the original article.",
-    "500": "Verify three email fields displayed by JavaScript on the original article.",
-    "503": "Verify the email displayed by JavaScript on the source.",
-    "507": "Verify the email rendered by JavaScript on the source.",
-    "510": "Review the JavaScript-rendered email and the three difficult spirit-writing passages retained in Chinese.",
-    "519": "Verify the email field displayed by JavaScript on the original article.",
-    "520": "Verify the email field displayed by JavaScript on the original article.",
-    "527": "Verify the email field displayed by JavaScript on the original article.",
-    "529": "Verify the email field displayed by JavaScript on the original article."
-  },
-  "in_progress_translation": {}
+  "pending_source_fields": {},
+  "in_progress_translation": {},
+  "reviewed_with_source_notes": {
+    "176": "The printed 1975 date for two Ji-series chapters conflicts with 1957 in the parallel text at source 232; both readings are disclosed.",
+    "181": "The same Ji-series date variant is disclosed. Texts ascribed to historical figures are presented as the source author’s account.",
+    "232": "The parallel text at source 181 identifies Tampin Zi Xiang; the conflicting historical membership readings are presented side by side, not treated as current counts.",
+    "235": "The source equates Republic year 26 with 1936. Both readings are preserved and flagged.",
+    "499": "Directory email addresses are transcribed as historical source data; current deliverability was not tested.",
+    "500": "Directory email addresses are transcribed as historical source data; current deliverability was not tested.",
+    "507": "The double dot in the article email is documented and the otherwise matching address is corroborated by source 499.",
+    "510": "Three spirit-writing quotations are kept in Chinese where the available text is ambiguous; legible opening lines and source context are explained."
+  }
 }
